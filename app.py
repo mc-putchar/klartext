@@ -48,7 +48,7 @@ def read_uploads(
     letter, documents, mail, calendars
 ) -> tuple[list[Evidence], bytes | None]:
     if letter is None:
-        raise ValueError("Select a letter photo or PDF first.")
+        raise ValueError("Take a photo of the letter or select a file first.")
     with TemporaryDirectory(prefix="klartext-") as work:
         folder = Path(work)
         (folder / f"letter{Path(letter.name).suffix.lower()}").write_bytes(
@@ -156,15 +156,25 @@ def main() -> None:
     with st.container(border=True):
         mode = st.radio(
             "Case sources",
-            ["Fictional sample", "My case folder", "Upload a letter"],
+            ["Fictional sample", "Take a photo", "Upload a letter", "My case folder"],
             horizontal=True,
         )
         if mode == "My case folder":
             folder = st.text_input("Local case folder", placeholder="/path/to/my-case")
-        elif mode == "Upload a letter":
-            letter = st.file_uploader(
-                "Letter photo or PDF", type=["png", "jpg", "jpeg", "pdf"]
-            )
+        elif mode in ("Take a photo", "Upload a letter"):
+            if mode == "Take a photo":
+                st.caption(
+                    "Your browser asks for camera access; the photo stays on this computer. "
+                    "Lay the letter flat in good light and fill the frame with the page. "
+                    "Without a camera, choose Upload a letter."
+                )
+                letter = st.camera_input(
+                    "Photograph the letter", resolution="1080p", key="camera_letter"
+                )
+            else:
+                letter = st.file_uploader(
+                    "Letter photo or PDF", type=["png", "jpg", "jpeg", "pdf"]
+                )
             documents = st.file_uploader(
                 "Supporting documents", type=["pdf", "txt"], accept_multiple_files=True
             )
@@ -190,11 +200,13 @@ def main() -> None:
                 st.session_state.pop(key, None)
             try:
                 with st.spinner("Reading files and running local OCR…"):
-                    if mode == "Upload a letter":
+                    if mode in ("Take a photo", "Upload a letter"):
                         evidence, photo = read_uploads(
                             letter, documents, mail, calendars
                         )
-                        label = letter.name
+                        label = (
+                            "Camera photo" if mode == "Take a photo" else letter.name
+                        )
                     elif mode == "My case folder":
                         if not folder.strip():
                             raise ValueError("Enter the path to a local case folder.")

@@ -57,6 +57,10 @@ def test_editing_and_switching_cases_never_reuses_an_old_draft(monkeypatch):
     assert "Edited meaning." in [text.value for text in app.text]
     assert not app.warning
 
+    app.radio[0].set_value("Take a photo").run()
+    next(b for b in app.button if b.label == "Read sources").click().run()
+    assert any("Take a photo of the letter" in error.value for error in app.error)
+
     app.radio[0].set_value("My case folder").run()
     next(b for b in app.button if b.label == "Read sources").click().run()
     assert not app.text_area

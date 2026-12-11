@@ -47,6 +47,8 @@ Choose a model and backend suited to the assigned AMD machine; no AMD performanc
 
 ## Use your own documents
 
+Choose **Take a photo** to capture the letter with this computer's camera. The browser asks for permission first, and the photo is captured at 1080p. In testing, OCR read the sample letter's dates, reference, and email address at 1080p but not at 720p. Lay the page flat and let it fill the frame. The app only accepts connections from this computer, so a phone can't open it. To use a phone photo, transfer it and choose **Upload a letter**.
+
 Choose **Upload a letter** to select a PNG/JPEG photo or a PDF letter and any related supporting files. Files go to the **local** Streamlit process. Temporary upload copies are discarded after ingestion; extracted text and the review remain in the current session. For a folder you have already organized, choose **My case folder**:
 
 ```text
