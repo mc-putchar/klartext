@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "klartext"
+version = "0.1.0"
+description = "A local assistant for understanding and following up on official correspondence."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "amd-gaia==0.28.0",
+    "icalendar>=6,<8",
+    "pydantic>=2.9,<3",
+    "pypdf>=6,<8",
+    "pypdfium2>=5,<6",
+    "streamlit>=1.44,<2",
+    "tzdata>=2024.1",
+]
+
+[project.scripts]
+klartext = "klartext.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
